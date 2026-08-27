@@ -1,0 +1,87 @@
+{
+  "release_version": "0.1.0",
+  "scope_status": "published scope; source coverage is required before a production build",
+  "parent_sectors": [
+    {
+      "id": "cultivation-oil-seeds",
+      "label": "Cultivation of oil seeds",
+      "child_oil_order": [
+        "palm",
+        "soybean",
+        "sunflower",
+        "rapeseed",
+        "other"
+      ]
+    },
+    {
+      "id": "processing-vegetable-oils-fats",
+      "label": "Processing vegetable oils and fats",
+      "child_oil_order": [
+        "palm",
+        "soybean",
+        "sunflower",
+        "rapeseed",
+        "other"
+      ]
+    }
+  ],
+  "parent_sector_ids": [
+    "cultivation-oil-seeds",
+    "processing-vegetable-oils-fats"
+  ],
+  "oil_types": [
+    "palm",
+    "soybean",
+    "sunflower",
+    "rapeseed",
+    "other"
+  ],
+  "allocation_rows": {
+    "trade": [
+      "exporter",
+      "importer",
+      "parent_sector",
+      "oil_type",
+      "value"
+    ],
+    "production": [
+      "country",
+      "parent_sector",
+      "oil_type",
+      "value"
+    ]
+  },
+  "source_normalizations": {
+    "production": {
+      "source": "FAOSTAT Crops and livestock products",
+      "fields": [
+        "area_code",
+        "fao_item_code",
+        "production_tonnes"
+      ],
+      "conversion": "Map source item codes to a declared parent-sector ID and public oil type before producing normalized rows."
+    },
+    "faostat_trade": {
+      "source": "FAOSTAT Detailed Trade Matrix",
+      "fields": [
+        "reporter_code",
+        "partner_code",
+        "fao_item_code",
+        "element_code",
+        "unit",
+        "value",
+        "flag"
+      ],
+      "conversion": "Keep source element, unit, value, and flag checks separate from normalized allocation rows."
+    }
+  },
+  "coverage_policy": "Fail closed when any declared country, parent sector, or public oil type is missing.",
+  "domestic_policy": "Production records define domestic five-oil shares for both published target parent sectors.",
+  "bilateral_policy": "Off-diagonal trade records define exporter-to-importer five-oil shares for both published target parent sectors; bilateral diagonal shares are zero.",
+  "fallback_policy": "No uniform or implicit fallback share is allowed by this source contract.",
+  "map_requirements": {
+    "country_concordance": "Every selected country needs a unique REX3 identifier and a unique identifier for each selected source namespace.",
+    "item_map": "Every included source item needs one declared parent sector and one public oil type.",
+    "status": "Published map files carry schema and coverage fields. The builder requires publisher identifiers before a production build."
+  }
+}

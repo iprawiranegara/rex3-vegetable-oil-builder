@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, cite this package."
+type: software
+license: MIT
+title: "rex3-vegetable-oil-builder"
+version: 0.1.0
+authors:
+  - family-names: Prawiranegara
+    given-names: Izzu
+abstract: >-
+  Builds a local vegetable-oil-disaggregated REX3 database from
+  user-supplied source inputs, versioned configuration, and allocation records.
+keywords:
+  - REX3
+  - input-output analysis
+  - vegetable oil
+  - data provenance
+references:
+  - type: data
+    title: "Resolved EXIOBASE 3 (REX3)"
+    authors:
+      - family-names: Cabernard
+        given-names: Livia
+      - family-names: Pfister
+        given-names: Stephan
+      - family-names: Hellweg
+        given-names: Stefanie
+    year: 2024
+    doi: 10.5281/zenodo.10354283

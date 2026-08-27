@@ -1,0 +1,2 @@
+include CITATION.cff
+recursive-include release *.json *.md

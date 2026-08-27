@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Normalized vegetable-oil allocation record",
+  "description": "One CSV-like trade or production row. Coverage is checked by the builder for the declared country tuple.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/trade"
+    },
+    {
+      "$ref": "#/$defs/production"
+    }
+  ],
+  "$defs": {
+    "value": {
+      "description": "A finite non-negative decimal value. The builder also rejects non-finite numeric inputs.",
+      "type": "string",
+      "pattern": "^(?:0|\\+?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+    },
+    "oil_type": {
+      "type": "string",
+      "enum": [
+        "palm",
+        "soybean",
+        "sunflower",
+        "rapeseed",
+        "other"
+      ]
+    },
+    "parent_sector": {
+      "type": "string",
+      "enum": [
+        "cultivation-oil-seeds",
+        "processing-vegetable-oils-fats"
+      ]
+    },
+    "trade": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exporter",
+        "importer",
+        "parent_sector",
+        "oil_type",
+        "value"
+      ],
+      "properties": {
+        "exporter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "importer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent_sector": {
+          "$ref": "#/$defs/parent_sector"
+        },
+        "oil_type": {
+          "$ref": "#/$defs/oil_type"
+        },
+        "value": {
+          "$ref": "#/$defs/value"
+        }
+      }
+    },
+    "production": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "country",
+        "parent_sector",
+        "oil_type",
+        "value"
+      ],
+      "properties": {
+        "country": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parent_sector": {
+          "$ref": "#/$defs/parent_sector"
+        },
+        "oil_type": {
+          "$ref": "#/$defs/oil_type"
+        },
+        "value": {
+          "$ref": "#/$defs/value"
+        }
+      }
+    }
+  }
+}

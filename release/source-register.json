@@ -1,0 +1,57 @@
+{
+  "release_version": "0.1.0",
+  "description": "Public source records for a local vegetable-oil allocation build.",
+  "sources": [
+    {
+      "source_id": "rex3-2022",
+      "role": "Parent REX3 matrices and labels",
+      "publisher": "REX3 dataset contributors",
+      "acquisition_url": "https://zenodo.org/records/10354283",
+      "expected_format": "MATLAB or HDF5 files",
+      "attribution": "Resolved EXIOBASE 3 (REX3); cite the Zenodo record and its contributors.",
+      "reuse_condition": "Review the current Zenodo record and file-level rights at acquisition time, including included-component terms. Access does not grant redistribution rights.",
+      "release_check": "Record the selected file identity and current rights review before a build.",
+      "optional": false
+    },
+    {
+      "source_id": "faostat-trade",
+      "role": "Bilateral trade records",
+      "publisher": "Food and Agriculture Organization of the United Nations",
+      "acquisition_url": "https://www.fao.org/faostat/en/",
+      "expected_format": "CSV",
+      "attribution": "FAOSTAT Detailed Trade Matrix; cite the FAOSTAT data domain.",
+      "reuse_condition": "Review current FAOSTAT dataset metadata, database terms, and any third-party exceptions at acquisition time. Access does not grant redistribution rights.",
+      "release_check": "Record the selected domain, version or retrieval date, and current terms review.",
+      "optional": false
+    },
+    {
+      "source_id": "faostat-production",
+      "role": "Crop-production records",
+      "publisher": "Food and Agriculture Organization of the United Nations",
+      "acquisition_url": "https://www.fao.org/faostat/en/",
+      "expected_format": "CSV",
+      "attribution": "FAOSTAT Crops and livestock products; cite the FAOSTAT data domain.",
+      "reuse_condition": "Review current FAOSTAT dataset metadata, database terms, and any third-party exceptions at acquisition time. Access does not grant redistribution rights.",
+      "release_check": "Record the selected domain, version or retrieval date, and current terms review.",
+      "optional": false
+    },
+    {
+      "source_id": "usda-psd",
+      "role": "External reference record for production statistics",
+      "publisher": "United States Department of Agriculture, Foreign Agricultural Service",
+      "acquisition_url": "https://agdatacommons.nal.usda.gov/articles/dataset/USDA_Foreign_Agricultural_Service_Production_Supply_and_Distribution_Database/24662481",
+      "expected_format": "CSV or tabular data",
+      "attribution": "USDA Foreign Agricultural Service Production, Supply and Distribution Database; cite the current record.",
+      "reuse_condition": "This record is external reference information only. U.S. government material may carry a U.S. Public Domain designation; review the current commodity release, version, and included-material terms before any separate use. Access does not grant redistribution rights. It is not a builder input, configuration input, receipt record, or validation result."
+    },
+    {
+      "source_id": "un-comtrade",
+      "role": "External reference record for trade statistics",
+      "publisher": "United Nations Statistics Division",
+      "acquisition_url": "https://comtradeplus.un.org/TradeFlow/",
+      "expected_format": "User-supplied permitted extract",
+      "attribution": "UN Comtrade; cite the source record and current use policy when referring to this external source.",
+      "reuse_condition": "Review https://uncomtrade.org/docs/faqs-on-use-and-re-dissemination/ and current permission and re-dissemination terms before any separate use. Do not bundle an extract or assume redistribution rights. This record is external reference information only and is not a builder input, configuration input, receipt record, or validation result."
+    }
+  ]
+}

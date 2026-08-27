@@ -1,0 +1,393 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "map_version": "0.1.0",
+  "map_status": "published-item-map",
+  "coverage_status": "declared-scope-only",
+  "required_fields_for_included": [
+    "source_namespace",
+    "source_item_id",
+    "parent_sector",
+    "parent_sector_label",
+    "oil_type"
+  ],
+  "unique_fields": [
+    "source_namespace",
+    "source_item_id"
+  ],
+  "expected_entry_count": 33,
+  "included_entry_count": 31,
+  "excluded_entry_count": 2,
+  "entry_validation": {
+    "included_required_fields": [
+      "source_namespace",
+      "source_item_id",
+      "source_code_system",
+      "parent_sector",
+      "parent_sector_label",
+      "oil_type",
+      "allocation_factor",
+      "status"
+    ],
+    "included_status": "included",
+    "excluded_status": "excluded",
+    "duplicate_rule": "Reject duplicate source namespace and item ID pairs.",
+    "category_rule": "Reject parent IDs or oil types outside the declared lists.",
+    "coverage_rule": "Reject included rows with missing required fields or non-finite allocation factors."
+  },
+  "allowed_parent_sectors": [
+    {
+      "id": "cultivation-oil-seeds",
+      "label": "Cultivation of oil seeds"
+    },
+    {
+      "id": "processing-vegetable-oils-fats",
+      "label": "Processing vegetable oils and fats"
+    }
+  ],
+  "allowed_oil_types": [
+    "palm",
+    "soybean",
+    "sunflower",
+    "rapeseed",
+    "other"
+  ],
+  "entries": [
+    {
+      "source_namespace": "faostat-production",
+      "source_item_id": "254",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "cultivation-oil-seeds",
+      "parent_sector_label": "Cultivation of oil seeds",
+      "oil_type": "palm",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-production",
+      "source_item_id": "236",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "cultivation-oil-seeds",
+      "parent_sector_label": "Cultivation of oil seeds",
+      "oil_type": "soybean",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-production",
+      "source_item_id": "267",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "cultivation-oil-seeds",
+      "parent_sector_label": "Cultivation of oil seeds",
+      "oil_type": "sunflower",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-production",
+      "source_item_id": "270",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "cultivation-oil-seeds",
+      "parent_sector_label": "Cultivation of oil seeds",
+      "oil_type": "rapeseed",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-production",
+      "source_item_id": "242",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "cultivation-oil-seeds",
+      "parent_sector_label": "Cultivation of oil seeds",
+      "oil_type": "other",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-production",
+      "source_item_id": "249",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "cultivation-oil-seeds",
+      "parent_sector_label": "Cultivation of oil seeds",
+      "oil_type": "other",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-production",
+      "source_item_id": "260",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "cultivation-oil-seeds",
+      "parent_sector_label": "Cultivation of oil seeds",
+      "oil_type": "other",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-production",
+      "source_item_id": "265",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "cultivation-oil-seeds",
+      "parent_sector_label": "Cultivation of oil seeds",
+      "oil_type": "other",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-production",
+      "source_item_id": "280",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "cultivation-oil-seeds",
+      "parent_sector_label": "Cultivation of oil seeds",
+      "oil_type": "other",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-production",
+      "source_item_id": "289",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "cultivation-oil-seeds",
+      "parent_sector_label": "Cultivation of oil seeds",
+      "oil_type": "other",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-production",
+      "source_item_id": "292",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "cultivation-oil-seeds",
+      "parent_sector_label": "Cultivation of oil seeds",
+      "oil_type": "other",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-production",
+      "source_item_id": "296",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "cultivation-oil-seeds",
+      "parent_sector_label": "Cultivation of oil seeds",
+      "oil_type": "other",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-production",
+      "source_item_id": "299",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "cultivation-oil-seeds",
+      "parent_sector_label": "Cultivation of oil seeds",
+      "oil_type": "other",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-production",
+      "source_item_id": "333",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "cultivation-oil-seeds",
+      "parent_sector_label": "Cultivation of oil seeds",
+      "oil_type": "other",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-production",
+      "source_item_id": "336",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "cultivation-oil-seeds",
+      "parent_sector_label": "Cultivation of oil seeds",
+      "oil_type": "other",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-production",
+      "source_item_id": "339",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "cultivation-oil-seeds",
+      "parent_sector_label": "Cultivation of oil seeds",
+      "oil_type": "other",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-production",
+      "source_item_id": "328",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "cultivation-oil-seeds",
+      "parent_sector_label": "Cultivation of oil seeds",
+      "oil_type": "other",
+      "allocation_factor": 0.63,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-trade",
+      "source_item_id": "257",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "processing-vegetable-oils-fats",
+      "parent_sector_label": "Processing vegetable oils and fats",
+      "oil_type": "palm",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-trade",
+      "source_item_id": "258",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "processing-vegetable-oils-fats",
+      "parent_sector_label": "Processing vegetable oils and fats",
+      "oil_type": "palm",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-trade",
+      "source_item_id": "237",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "processing-vegetable-oils-fats",
+      "parent_sector_label": "Processing vegetable oils and fats",
+      "oil_type": "soybean",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-trade",
+      "source_item_id": "238",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "processing-vegetable-oils-fats",
+      "parent_sector_label": "Processing vegetable oils and fats",
+      "oil_type": "soybean",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-trade",
+      "source_item_id": "268",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "processing-vegetable-oils-fats",
+      "parent_sector_label": "Processing vegetable oils and fats",
+      "oil_type": "sunflower",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-trade",
+      "source_item_id": "271",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "processing-vegetable-oils-fats",
+      "parent_sector_label": "Processing vegetable oils and fats",
+      "oil_type": "rapeseed",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-trade",
+      "source_item_id": "244",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "processing-vegetable-oils-fats",
+      "parent_sector_label": "Processing vegetable oils and fats",
+      "oil_type": "other",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-trade",
+      "source_item_id": "261",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "processing-vegetable-oils-fats",
+      "parent_sector_label": "Processing vegetable oils and fats",
+      "oil_type": "other",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-trade",
+      "source_item_id": "340",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "processing-vegetable-oils-fats",
+      "parent_sector_label": "Processing vegetable oils and fats",
+      "oil_type": "other",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-trade",
+      "source_item_id": "334",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "processing-vegetable-oils-fats",
+      "parent_sector_label": "Processing vegetable oils and fats",
+      "oil_type": "other",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-trade",
+      "source_item_id": "266",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "processing-vegetable-oils-fats",
+      "parent_sector_label": "Processing vegetable oils and fats",
+      "oil_type": "other",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-trade",
+      "source_item_id": "290",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "processing-vegetable-oils-fats",
+      "parent_sector_label": "Processing vegetable oils and fats",
+      "oil_type": "other",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-trade",
+      "source_item_id": "245",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "processing-vegetable-oils-fats",
+      "parent_sector_label": "Processing vegetable oils and fats",
+      "oil_type": "other",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-trade",
+      "source_item_id": "341",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": "processing-vegetable-oils-fats",
+      "parent_sector_label": "Processing vegetable oils and fats",
+      "oil_type": "other",
+      "allocation_factor": 1.0,
+      "status": "included"
+    },
+    {
+      "source_namespace": "faostat-trade",
+      "source_item_id": "1276",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": null,
+      "parent_sector_label": null,
+      "oil_type": null,
+      "allocation_factor": null,
+      "status": "excluded",
+      "exclusion_reason": "No declared public oil type in this scope."
+    },
+    {
+      "source_namespace": "faostat-trade",
+      "source_item_id": "1277",
+      "source_code_system": "FAOSTAT item code",
+      "parent_sector": null,
+      "parent_sector_label": null,
+      "oil_type": null,
+      "allocation_factor": null,
+      "status": "excluded",
+      "exclusion_reason": "No declared public oil type in this scope."
+    }
+  ],
+  "notes": [
+    "Coconut remains in other; this scope does not trace it as a separate public oil type.",
+    "Olive remains in other; this scope does not trace it as a separate public oil type.",
+    "Included entries are the declared item set. The builder rejects duplicate source namespace and item ID values, unknown parent IDs, unknown oil types, and missing required fields."
+  ]
+}

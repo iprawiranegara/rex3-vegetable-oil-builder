@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "REX3 vegetable-oil allocation import receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "receipt_schema",
+    "sources",
+    "maps",
+    "selection",
+    "rows",
+    "flags",
+    "artifacts"
+  ],
+  "properties": {
+    "receipt_schema": {
+      "const": "allocation-import-receipt-1"
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["production", "trade"],
+      "properties": {
+        "production": { "$ref": "#/$defs/source" },
+        "trade": { "$ref": "#/$defs/source" }
+      }
+    },
+    "maps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["release_map_bindings"],
+      "properties": {
+        "release_map_bindings": { "type": "object" }
+      }
+    },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["year", "production", "trade", "countries"],
+      "properties": {
+        "year": { "const": 2022 },
+        "production": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["element", "unit"],
+          "properties": {
+            "element": { "const": "Production" },
+            "unit": { "const": "t" }
+          }
+        },
+        "trade": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["element", "unit"],
+          "properties": {
+            "element": { "const": "Export Quantity" },
+            "unit": { "const": "t" }
+          }
+        },
+        "countries": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "rows": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "production_source_rows",
+        "trade_source_rows",
+        "production_allocation_rows",
+        "trade_allocation_rows",
+        "generated_zero_rows"
+      ],
+      "properties": {
+        "production_source_rows": { "type": "integer", "minimum": 0 },
+        "trade_source_rows": { "type": "integer", "minimum": 0 },
+        "production_allocation_rows": { "type": "integer", "minimum": 0 },
+        "trade_allocation_rows": { "type": "integer", "minimum": 0 },
+        "generated_zero_rows": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "flags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["production", "trade"],
+      "properties": {
+        "production": { "$ref": "#/$defs/flags" },
+        "trade": { "$ref": "#/$defs/flags" }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["production_allocation", "trade_allocation"],
+      "properties": {
+        "production_allocation": { "const": "production-allocation.csv" },
+        "trade_allocation": { "const": "trade-allocation.csv" }
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "file_name", "sha256"],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "file_name": {
+          "type": "string",
+          "pattern": "^[^/\\\\.][^/\\\\]*$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "flags": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1
+      }
+    }
+  }
+}
