@@ -1,5 +1,10 @@
 # Production configuration
 
+The existing `build` command described here uses proportional allocation.
+For the separate refining scenario, use `build-revised` and the
+[revised reproduction instructions](revised-reproduction.md). Its inputs and
+receipts differ from this production contract.
+
 This page describes the runtime configuration for the published 2022 REX3
 build. It does not include source downloads, local locations, source hashes,
 or generated outputs. Obtain the inputs described in
@@ -51,6 +56,20 @@ Use the following disk-backed settings in the base-build configuration:
 includes the inverse work and short-lived row-friendly copies of the three
 primary matrices. The command removes those copies when it ends. It stops
 before creating output if the required space or a CUDA device is unavailable.
+
+## Unsplit parent accounts for buyer-side development
+
+The `parent_baseline.load_parent_baseline()` Python helper reads the base HDF5
+and its matching `build-base` receipt. It checks the receipt and source axes,
+then reads the two oil-parent sales rows, processing purchases by buyer
+country, total output, and the labelled value-added row. It also reports the
+column gap (`x` minus intermediate purchases minus value added) without
+forcing it to zero. It reads `Z` in row blocks and writes no files.
+
+Use the same sector order in every country and one final-demand column per
+country in that country order. Oil-child shares and accounts are not present
+in the unsplit source. This helper does not infer them. The current `build`
+command still uses the proportional allocation workflow below.
 
 ## Final-build inputs
 

@@ -1324,6 +1324,11 @@ def _parser() -> argparse.ArgumentParser:
     build_base.add_argument("--config", required=True)
     build_base.add_argument("--output", required=True)
     build_base.add_argument("--receipt", required=True)
+    revised = subparsers.add_parser(
+        "build-revised", help="build or verify the retained-input refining scenario",
+    )
+    revised.add_argument("--config", required=True)
+    revised.add_argument("--stage", choices=("build", "inverses", "validate"), default="build")
     return parser
 
 
@@ -1337,6 +1342,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.print_help()
         return 0
     try:
+        if args.command == "build-revised":
+            from .revised import run
+            run(Path(args.config), stage=args.stage)
+            return 0
         if args.command == "prepare-weights":
             return _prepare_weights_command(args)
         if args.command == "import-allocation":

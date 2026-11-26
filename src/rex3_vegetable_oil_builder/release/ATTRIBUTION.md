@@ -29,16 +29,16 @@ before any separate use. Access does not grant redistribution rights.
 
 ## UN Comtrade
 
-UN Comtrade is external reference information only. The package contains no
-extract and does not use this source as a builder input. Review the current
+UN Comtrade is a user-supplied input for the revised refining scenario and
+reference-only for the proportional allocation route. The package contains no
+extract. Review the current
 [licence](https://comtradeplus.un.org/LicenseAgreement) and [use and
 re-dissemination guidance](https://uncomtrade.org/docs/faqs-on-use-and-re-dissemination/)
 before any separate use. Access does not grant redistribution rights.
 
 ## Acquisition record
 
-For every REX3 or FAOSTAT input used in a build, record its selected version or
+For every REX3, FAOSTAT or Comtrade input used in a build, record its selected version or
 retrieval date, source identity, attribution, fingerprint, and current terms
-review. The two external reference records above remain links and terms only;
-they are not part of the builder input, configuration, receipt, or validation
-results.
+review. USDA remains reference-only. The revised scenario also requires explicit
+identification of supplied upstream allocation models and commodity mappings.

@@ -4,10 +4,33 @@
 Its Python package is `rex3_vegetable_oil_builder` and its public command is
 `rex3-vegetable-oil`.
 
-The builder turns user-acquired REX3 and FAOSTAT inputs into a local
+The builder turns user-acquired REX3 and allocation inputs into a local
 vegetable-oil-disaggregated REX3 database. Source downloads and generated
 scientific output are not bundled. No raw data, HDF5/database files, tensors,
 inverse matrices, caches, credentials, or local paths are package files.
+
+## Revised refining scenario
+
+`build-revised` implements crude reassignment, refining value bridges,
+purchase-based processing-child sizing with an export floor, extraction-based
+fallback corrections and source-parent direct-account proxies. It requires
+an unsplit REX3 account and explicitly supplied retained allocation/trade
+inputs. UN Comtrade is a calculation input for this route. The older `build`
+command below remains the proportional allocation method; its FAOSTAT importer
+does not prepare all inputs required by the revised route.
+
+```text
+rex3-vegetable-oil build-revised --config REVISED_CONFIG.json --stage build
+rex3-vegetable-oil build-revised --config REVISED_CONFIG.json --stage inverses
+rex3-vegetable-oil build-revised --config REVISED_CONFIG.json --stage validate
+```
+
+Read [the revised methodology](docs/revised-methodology.md) and
+[reproduction instructions](docs/revised-reproduction.md) before running it.
+Retained-input reproduction does not establish fresh-download equality for
+every upstream vintage. The revised output has a separate scenario receipt;
+it is not automatically an accepted input to the older `oil-split-spa`
+receipt contract.
 
 ## Builder-first workflow
 
@@ -163,10 +186,9 @@ REX3 2022 and the needed FAOSTAT trade and crop-production inputs are
 user-acquired and never bundled. Review publisher use and reuse terms at
 acquisition time. Access does not grant redistribution rights.
 
-USDA Production, Supply and Distribution and UN Comtrade are external
-reference-only sources. Their links and terms remain reference information.
-They are not builder inputs and do not appear in build configuration, receipt,
-or validation results.
+USDA Production, Supply and Distribution remains reference-only. UN Comtrade
+is reference-only for the proportional `build` route and a user-supplied input
+for `build-revised`. No source extract is included in either route's package.
 
 See `release/ATTRIBUTION.md` for publisher links and terms.
 

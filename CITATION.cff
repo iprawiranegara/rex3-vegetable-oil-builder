@@ -3,7 +3,7 @@ message: "If you use this software, cite this package."
 type: software
 license: MIT
 title: "rex3-vegetable-oil-builder"
-version: 0.1.0
+version: 0.2.0
 authors:
   - family-names: Prawiranegara
     given-names: Izzu
